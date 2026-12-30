@@ -1,6 +1,6 @@
 // n8n Code node "Pick new jobs": keeps fresh, relevant freelance posts not seen before.
-const MAX_AGE_HOURS = 24;   // older posts are crowded already
-const MAX_BIDS = 60;        // Freelancer.com: skip crowded projects
+const MAX_AGE_HOURS = 3;    // older posts are crowded already
+const MAX_BIDS = 25;        // Freelancer.com: skip crowded projects
 const MIN_FIXED_USD = 100;  // top of the budget range
 const MIN_HOURLY_USD = 10;
 const BLOCKED = /\b(india|indian|indore|pakistan)\b/i;
