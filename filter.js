@@ -6,7 +6,7 @@ const MIN_HOURLY_USD = 10;
 const BLOCKED = /\b(india|indian|indore|pakistan)\b/i;
 // Your kind of work. Checked against the title, so unrelated projects don't slip in.
 const MY_WORK = /n8n|chat ?bot|\bAI\b|voice ?agent|python|full[- ]?stack|automat|workflow|next\.?js|react|typescript|node\.?js|scrap|web ?app|web ?(site)? ?(develop|build|fix|update|bug|scrap)|landing page|\bAPI\b|integration|zapier|make\.com|openai|claude|\bLLM\b|\bRAG\b|whatsapp|telegram|\bCRM\b/i;
-const NOT_MY_WORK = /video|3d\b|animation|design|logo|doctor|annotat|voice ?over|sales|marketing|\bSEO\b|\bads?\b|wordpress|shopify|promot|social media|followers|traffic|backlink|lead gen|outreach|affiliate|youtube|tiktok|instagram|data entry|translat/i;
+const NOT_MY_WORK = /manhwa|manga|comic|webtoon|anime|artwork|\bart\b|illustrat|drawing|video|3d\b|animation|design|logo|doctor|annotat|voice ?over|sales|marketing|\bSEO\b|\bads?\b|wordpress|shopify|promot|social media|followers|traffic|backlink|lead gen|outreach|affiliate|youtube|tiktok|instagram|data entry|translat/i;
 // Job boards: junior and mid developer or AI roles that are open to any country.
 const JOB_ROLE = /\b(AI|LLM|automation|n8n|chat ?bot|full[- ]?stack|next\.?js|react|node(\.js)?|typescript|python|software (engineer|developer)|web developer|front[- ]?end|back[- ]?end)\b/i;
 const TOO_SENIOR = /\b(senior|sr|staff|lead|principal|head|director|manager|architect|vp|chief)\b/i;
