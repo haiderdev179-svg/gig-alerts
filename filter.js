@@ -5,8 +5,13 @@ const MIN_FIXED_USD = 100;  // top of the budget range
 const MIN_HOURLY_USD = 10;
 const BLOCKED = /\b(india|indian|indore|pakistan)\b/i;
 // Your kind of work. Checked against the title, so unrelated projects don't slip in.
-const MY_WORK = /n8n|chat ?bot|\bAI\b|agent|automat|workflow|next\.?js|react|typescript|node\.?js|scrap|web ?app|web ?(site)? ?(develop|build|fix|update|bug|scrap)|landing page|\bAPI\b|integration|zapier|make\.com|openai|claude|\bLLM\b|\bRAG\b|whatsapp|telegram|\bCRM\b/i;
+const MY_WORK = /n8n|chat ?bot|\bAI\b|voice ?agent|python|full[- ]?stack|automat|workflow|next\.?js|react|typescript|node\.?js|scrap|web ?app|web ?(site)? ?(develop|build|fix|update|bug|scrap)|landing page|\bAPI\b|integration|zapier|make\.com|openai|claude|\bLLM\b|\bRAG\b|whatsapp|telegram|\bCRM\b/i;
 const NOT_MY_WORK = /video|3d\b|animation|design|logo|doctor|annotat|voice ?over|sales|marketing|\bSEO\b|\bads?\b|wordpress|shopify|promot|social media|followers|traffic|backlink|lead gen|outreach|affiliate|youtube|tiktok|instagram|data entry|translat/i;
+// Job boards: junior and mid developer or AI roles that are open to any country.
+const JOB_ROLE = /\b(AI|LLM|automation|n8n|chat ?bot|full[- ]?stack|next\.?js|react|node(\.js)?|typescript|python|software (engineer|developer)|web developer|front[- ]?end|back[- ]?end)\b/i;
+const TOO_SENIOR = /\b(senior|sr|staff|lead|principal|head|director|manager|architect|vp|chief)\b/i;
+const OPEN_TO_ME = /worldwide|anywhere in the world|^\s*anywhere\s*$|global|\basia\b|pakistan/i;
+const JOB_MAX_AGE_HOURS = 72; // boards publish late
 const OTHER_LANGUAGE = /poland|polish|portugu|spanish|french|german/i;
 
 const store = $getWorkflowStaticData("global");
@@ -39,6 +44,21 @@ for (const item of $input.all()) {
     });
   }
 
+  for (const j of data.jobs ?? []) {
+    if (!(now - j.date <= JOB_MAX_AGE_HOURS * 3600e3)) continue;
+    if (data.board === "Hacker News") {
+      if (!MY_WORK.test(j.text) || BLOCKED.test(j.text)) continue;
+    } else if (!JOB_ROLE.test(j.title) || TOO_SENIOR.test(j.title) || NOT_MY_WORK.test(j.title)
+      || OTHER_LANGUAGE.test(j.title) || BLOCKED.test(j.title) || !OPEN_TO_ME.test(j.location || "")) continue;
+    found.push({
+      id: j.id,
+      title: j.company ? `${j.title} - ${j.company}` : j.title,
+      budget: data.board === "Hacker News" ? "freelance request" : "remote job",
+      url: j.url,
+      source: data.board,
+    });
+  }
+
   for (const t of data.topic_list?.topics ?? []) {
     if (t.pinned || !fresh(Date.parse(t.created_at))) continue;
     if (!/hiring|looking for|need(ed)?\b/i.test(t.title)) continue;
@@ -59,7 +79,7 @@ const out = [];
 for (const job of found) {
   if (store.seen[job.id]) continue;
   store.seen[job.id] = now;
-  out.push({ json: { ...job, message: `${job.title}\n${job.budget} | bids: ${job.bids} | ${job.source}\n${job.url}` } });
+  out.push({ json: { ...job, message: `${job.title}\n${job.budget}${job.bids === undefined ? "" : ` | bids: ${job.bids}`} | ${job.source}\n${job.url}` } });
 }
 for (const [id, at] of Object.entries(store.seen)) if (now - at > 7 * 864e5) delete store.seen[id];
 
