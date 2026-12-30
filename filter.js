@@ -51,7 +51,7 @@ for (const item of $input.all()) {
     if (!(now - j.date <= JOB_MAX_AGE_HOURS * 3600e3)) continue;
     if (data.board === "Hacker News") {
       if (!MY_WORK.test(j.text) || BLOCKED.test(j.text)) continue;
-    } else if ((SUBJECT.test(j.title) && EXPERT_ROLE.test(j.title)) || !JOB_ROLE.test(j.title) || TOO_SENIOR.test(j.title) || NOT_MY_WORK.test(j.title)
+    } else if ((SUBJECT.test(j.title) && EXPERT_ROLE.test(j.title)) || /\bexpert\b.*\bai (research|training)\b/i.test(j.title) || !JOB_ROLE.test(j.title) || TOO_SENIOR.test(j.title) || NOT_MY_WORK.test(j.title)
       || OTHER_LANGUAGE.test(j.title) || BLOCKED.test(j.title) || !OPEN_TO_ME.test(j.location || "")) continue;
     found.push({
       id: j.id,
