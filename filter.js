@@ -12,6 +12,9 @@ const JOB_ROLE = /\b(AI|LLM|automation|n8n|chat ?bot|full[- ]?stack|next\.?js|re
 const TOO_SENIOR = /\b(senior|sr|staff|lead|principal|head|director|manager|architect|vp|chief)\b/i;
 const OPEN_TO_ME = /worldwide|anywhere in the world|^\s*anywhere\s*$|global|\basia\b|pakistan/i;
 const JOB_MAX_AGE_HOURS = 72; // boards publish late
+// "Science expert to train AI" posts: a subject plus a word like expert.
+const SUBJECT = /\b(bio\w*|chemi\w*|physic\w*|medic\w*|clinical|doctor|nurs\w*|law(yer)?|legal|math\w*|finance|accounting|economics)\b/i;
+const EXPERT_ROLE = /\b(expert|specialist|scientist|tutor|phd|ai (research|training|trainer))\b/i;
 const OTHER_LANGUAGE = /poland|polish|portugu|spanish|french|german/i;
 
 const store = $getWorkflowStaticData("global");
@@ -48,7 +51,7 @@ for (const item of $input.all()) {
     if (!(now - j.date <= JOB_MAX_AGE_HOURS * 3600e3)) continue;
     if (data.board === "Hacker News") {
       if (!MY_WORK.test(j.text) || BLOCKED.test(j.text)) continue;
-    } else if (!JOB_ROLE.test(j.title) || TOO_SENIOR.test(j.title) || NOT_MY_WORK.test(j.title)
+    } else if ((SUBJECT.test(j.title) && EXPERT_ROLE.test(j.title)) || !JOB_ROLE.test(j.title) || TOO_SENIOR.test(j.title) || NOT_MY_WORK.test(j.title)
       || OTHER_LANGUAGE.test(j.title) || BLOCKED.test(j.title) || !OPEN_TO_ME.test(j.location || "")) continue;
     found.push({
       id: j.id,
